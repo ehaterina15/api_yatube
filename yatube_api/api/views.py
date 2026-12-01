@@ -1,4 +1,4 @@
-from rest_framework import viewsets
+from rest_framework import filters, viewsets
 from rest_framework.generics import get_object_or_404
 
 from posts.models import Post, Group
@@ -10,6 +10,8 @@ class PostViewSet(viewsets.ModelViewSet):
     queryset = Post.objects.order_by('pub_date', 'id')
     serializer_class = PostSerializer
     permission_classes = (IsAuthorOrReadOnly,)
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('text',)
 
     def perform_create(self, serializer):
         serializer.save(author=self.request.user)

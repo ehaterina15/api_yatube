@@ -274,3 +274,13 @@ class TestPostAPI:
             'Проверьте, что DELETE-запрос неавторизованного пользователя '
             'к `/api/v1/posts/{id}/` не удаляет запрошенный пост.'
         )
+
+    @pytest.mark.django_db(transaction=True)
+    def test_posts_search(self, user_client, user):
+        match = Post.objects.create(text='Django release notes', author=user)
+        Post.objects.create(text='Something else', author=user)
+
+        response = user_client.get('/api/v1/posts/?search=release')
+
+        assert response.status_code == HTTPStatus.OK
+        assert [item['id'] for item in response.json()] == [match.id]
