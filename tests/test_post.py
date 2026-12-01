@@ -54,7 +54,7 @@ class TestPostAPI:
             '`/api/v1/posts/` возвращает статус 200.'
         )
 
-        test_data = response.json()
+        test_data = response.json()['results']
         assert isinstance(test_data, list), (
             'Проверьте, что для авторизованного пользователя GET-запрос к '
             '`/api/v1/posts/` возвращает список.'
@@ -283,4 +283,4 @@ class TestPostAPI:
         response = user_client.get('/api/v1/posts/?search=release')
 
         assert response.status_code == HTTPStatus.OK
-        assert [item['id'] for item in response.json()] == [match.id]
+        assert [item['id'] for item in response.json()['results']] == [match.id]

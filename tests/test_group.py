@@ -87,7 +87,7 @@ class TestGroupAPI:
             '*urls.py*.'
         )
 
-        test_data = response.json()
+        test_data = response.json()['results']
         assert len(test_data) == Post.objects.count(), (
             'Проверьте, что при GET-запросе к `/api/v1/posts/` '
             'в возвращаются и посты, принадлежащие группам.'

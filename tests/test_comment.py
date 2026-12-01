@@ -55,7 +55,7 @@ class TestCommentAPI:
             '`/api/v1/posts/{post.id}/comments/` возвращается ответ со '
             'статусом 200.'
         )
-        test_data = response.json()
+        test_data = response.json()['results']
         assert isinstance(test_data, list), (
             'Проверьте, что при GET-запросе авторизованного пользователя к '
             '`/api/v1/posts/{post.id}/comments/` возвращаются данные в виде '

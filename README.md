@@ -12,6 +12,7 @@
 - Full CRUD for posts, with optional image upload
 - Read-only access to groups
 - Post search by text: `/posts/?search=<query>`
+- Paginated post and comment lists, 10 per page: `?page=<number>`. The response is an object with `count`, `next`, `previous` and `results`
 - Nested comments resource: `/posts/{post_id}/comments/`
 - Token authentication (`TokenAuthentication`)
 - Custom `IsAuthorOrReadOnly` permission: anyone signed in can read, only the author can edit or delete
